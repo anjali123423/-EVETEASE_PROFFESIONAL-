@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% block title %}Discover Events · EventEase{% endblock %}{% block content %}
+<section class="hero"><div><span class="eyebrow">FIND YOUR NEXT EXPERIENCE</span><h1>Moments worth<br><em>showing up for.</em></h1><p>Discover concerts, workshops and experiences happening around you.</p><a class="btn" href="#events">Explore events</a></div><div class="hero-art"><div class="art-circle">✦</div><div class="art-note">Make plans.<br>Make memories.</div></div></section>
+<section id="events"><div class="sectionhead"><div><span class="eyebrow">THE GOOD STUFF</span><h2>Upcoming events</h2></div><span class="muted">{{ events|length }} events found</span></div>
+<form class="filters"><input name="q" placeholder="Search event or city..." value="{{ q }}"><select name="category"><option value="">All categories</option>{% for cat in categories %}<option value="{{ cat }}" {% if category==cat %}selected{% endif %}>{{ cat }}</option>{% endfor %}</select><button class="btn small">Search</button></form>
+<div class="cards">{% for e in events %}<article class="event-card"><div class="event-art">
+   {% set cat = e.category|lower %}
+
+{% if 'music' in cat or 'concert' in cat %}
+    {% set photo = 'photo-1501386761578-eac5c94b800a' %}
+{% elif 'tech' in cat or 'technology' in cat %}
+    {% set photo = 'photo-1540575467063-178a50c2df87' %}
+{% elif 'art' in cat or 'craft' in cat %}
+    {% set photo = 'photo-1513364776144-60967b0f800f' %}
+{% elif 'food' in cat %}
+    {% set photo = 'photo-1555939594-58d7cb561ad1' %}
+{% elif 'sport' in cat %}
+    {% set photo = 'photo-1461896836934-ffe607ba8211' %}
+{% elif 'business' in cat or 'startup' in cat %}
+    {% set photo = 'photo-1556761175-b413da4baf72' %}
+{% elif 'wellness' in cat or 'health' in cat %}
+    {% set photo = 'photo-1544367567-0f2fcb009e0b' %}
+{% elif 'education' in cat or 'science' in cat %}
+    {% set photo = 'photo-1523580494863-6f3031224c94' %}
+{% else %}
+    {% set photo = 'photo-1492684223066-81342ee5ff30' %}
+{% endif %}
+
+<img
+    src="https://images.unsplash.com/{{ photo }}?auto=format&fit=crop&w=800&q=80"
+    alt="{{ e.title }}"
+>
+    <span>{{ e.category }}</span>
+    <b>{{ e.event_date[8:10] }}<small>{{ e.event_date[5:7] }}</small></b>
+</div><div class="event-body"><div class="muted">{{ e.city }} · {{ e.event_time }}</div><h3>{{ e.title }}</h3><p>{{ e.description[:105] }}{% if e.description|length>105 %}…{% endif %}</p><div class="cardbottom"><strong>₹{{ '%.0f'|format(e.price) }}</strong><a href="{{ url_for('event_detail',event_id=e.id) }}">View details →</a></div></div></article>{% else %}<div class="empty">No events found. Try another search.</div>{% endfor %}</div></section>{% endblock %}
